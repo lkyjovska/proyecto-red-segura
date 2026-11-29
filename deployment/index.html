@@ -1,0 +1,1029 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Infraestructura de red segura sobre Proxmox VE">
+      
+      
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="../user_manual/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Despliegue - Proyecto Red Segura</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#guia-de-despliegue-desde-cero" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Proyecto Red Segura" class="md-header__button md-logo" aria-label="Proyecto Red Segura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyecto Red Segura
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Despliegue
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Proyecto Red Segura" class="md-nav__button md-logo" aria-label="Proyecto Red Segura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Proyecto Red Segura
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-requisitos-previos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Requisitos previos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-proxmox-ve-y-bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Proxmox VE y bridges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-firewall-opnsense-vm-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Firewall OPNsense (VM 100)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-plantilla-de-vm-debian-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Plantilla de VM Debian 12
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-directorio-samba-ad-dc-dc01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Directorio: Samba AD DC (dc01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-freeradius-con-ldap-freeradius01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. FreeRADIUS con LDAP (freeradius01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-vpn-openvpn-en-opnsense" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. VPN OpenVPN en OPNsense
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-dmz-servidor-web-y-proxy-inverso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. DMZ: servidor web y proxy inverso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-wlan-con-8021x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. WLAN con 802.1X
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. WLAN con 802.1X">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-autenticador-hostapd01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Autenticador hostapd01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-que-el-bridge-deje-pasar-eapol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Que el bridge deje pasar EAPOL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-peap-mschapv2-y-dominio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 PEAP-MSCHAPv2 y dominio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-cliente-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Cliente de prueba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-filtro-real-por-mac-ebtables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Filtro real por MAC (ebtables)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-fases-planificadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Fases planificadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user_manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual y troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-requisitos-previos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Requisitos previos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-proxmox-ve-y-bridges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Proxmox VE y bridges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-firewall-opnsense-vm-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Firewall OPNsense (VM 100)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-plantilla-de-vm-debian-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Plantilla de VM Debian 12
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-directorio-samba-ad-dc-dc01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Directorio: Samba AD DC (dc01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-freeradius-con-ldap-freeradius01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. FreeRADIUS con LDAP (freeradius01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-vpn-openvpn-en-opnsense" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. VPN OpenVPN en OPNsense
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-dmz-servidor-web-y-proxy-inverso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. DMZ: servidor web y proxy inverso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-wlan-con-8021x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. WLAN con 802.1X
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. WLAN con 802.1X">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-autenticador-hostapd01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Autenticador hostapd01
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-que-el-bridge-deje-pasar-eapol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Que el bridge deje pasar EAPOL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-peap-mschapv2-y-dominio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 PEAP-MSCHAPv2 y dominio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-cliente-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Cliente de prueba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-filtro-real-por-mac-ebtables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Filtro real por MAC (ebtables)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-fases-planificadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Fases planificadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="guia-de-despliegue-desde-cero">Guía de despliegue desde cero</h1>
+<p>Guía para reproducir el laboratorio siguiendo el orden en que se construyó. Cada fase termina con una <strong>comprobación</strong>: no se pasa a la siguiente hasta que funciona.</p>
+<div class="admonition note">
+<p class="admonition-title">Convenciones</p>
+<p>Cada bloque indica en qué máquina se ejecuta. <code>&lt;SECRETO_RADIUS&gt;</code> y <code>&lt;CONTRASEÑA&gt;</code> son valores propios que hay que elegir.</p>
+</div>
+<h2 id="0-requisitos-previos">0. Requisitos previos</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equipo físico</td>
+<td>CPU de 6-8 núcleos, <strong>32 GB de RAM</strong>, SSD de 1 TB</td>
+</tr>
+<tr>
+<td>ISOs</td>
+<td>Proxmox VE, OPNsense, Debian 12 netinst</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>Un cable al router doméstico (bridge <code>vmbr0</code>)</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Un PC con navegador y SSH para administrar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-proxmox-ve-y-bridges">1. Proxmox VE y bridges</h2>
+<p>Se instala Proxmox en el equipo físico. Después se crea un bridge Linux por zona. Los bridges internos no llevan ninguna interfaz física, así que no tienen salida salvo a través de OPNsense.</p>
+<p><strong>En pve1</strong> (<code>/etc/network/interfaces</code>), esquema de un bridge interno:</p>
+<div class="highlight"><pre><span></span><code>auto vmbr1
+iface vmbr1 inet manual
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Bridge</th>
+<th>Zona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vmbr0</td>
+<td>WAN (conectado a la NIC física)</td>
+</tr>
+<tr>
+<td>vmbr1</td>
+<td>LAN</td>
+</tr>
+<tr>
+<td>vmbr2</td>
+<td>DMZ</td>
+</tr>
+<tr>
+<td>vmbr3</td>
+<td>WLAN</td>
+</tr>
+<tr>
+<td>vmbr4</td>
+<td>Gestión (planificada)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comprobación (en pve1):</strong> <code>ip -br a</code> muestra los cinco bridges.</p>
+<h2 id="2-firewall-opnsense-vm-100">2. Firewall OPNsense (VM 100)</h2>
+<ol>
+<li>Crear la VM con una tarjeta de red por bridge (WAN, LAN, DMZ, WLAN).</li>
+<li>Instalar OPNsense en disco. Si arranca mal con UEFI, desactivar Secure Boot en la VM.</li>
+<li>Desde <code>Cliente-LAN</code>, abrir <code>https://10.10.10.1</code> y completar el asistente: hostname <code>OPNsense-fw</code>, dominio <code>redsegura.local</code>, y <strong>desmarcar</strong> el bloqueo de redes privadas (RFC1918) en la WAN, porque la WAN es una red doméstica.</li>
+<li>Renombrar las interfaces (WAN, LAN, DMZ, WLAN) y asignar IPs: LAN 10.10.10.1/24, DMZ 10.10.20.1/24, WLAN 10.10.30.1/24.</li>
+<li>Activar el servidor DHCP (Kea) en la LAN.</li>
+</ol>
+<p><strong>Comprobación:</strong> el panel web carga desde la LAN y <code>Cliente-LAN</code> sale a Internet.</p>
+<h2 id="3-plantilla-de-vm-debian-12">3. Plantilla de VM Debian 12</h2>
+<p>Todas las VM de servicios siguen el mismo patrón. En el instalador, usar el modo texto (el gráfico puede quedarse bloqueado por una tarjeta de sonido) y marcar <strong>servidor SSH</strong> en la selección de programas.</p>
+<p><strong>En cada VM Debian</strong>, tras instalar:</p>
+<div class="highlight"><pre><span></span><code>su<span class="w"> </span>-
+apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>sudo
+usermod<span class="w"> </span>-aG<span class="w"> </span>sudo<span class="w"> </span>&lt;USUARIO&gt;
+</code></pre></div>
+<p>Se fija la IP en <code>/etc/network/interfaces</code> y se reinicia la red:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>networking
+ip<span class="w"> </span>a
+ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<h2 id="4-directorio-samba-ad-dc-dc01">4. Directorio: Samba AD DC (<code>dc01</code>)</h2>
+<p><strong>En dc01</strong> (10.10.10.10):</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>samba<span class="w"> </span>krb5-config<span class="w"> </span>krb5-user
+sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>smbd<span class="w"> </span>nmbd<span class="w"> </span>winbind
+sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>smbd<span class="w"> </span>nmbd<span class="w"> </span>winbind
+sudo<span class="w"> </span>mv<span class="w"> </span>/etc/samba/smb.conf<span class="w"> </span>/etc/samba/smb.conf.orig
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>domain<span class="w"> </span>provision<span class="w"> </span>--use-rfc2307<span class="w"> </span>--interactive
+</code></pre></div>
+<p>En el asistente: realm <code>REDSEGURA.LOCAL</code>, dominio <code>REDSEGURA</code>, rol <code>dc</code> y DNS <code>SAMBA_INTERNAL</code>. Después:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>/var/lib/samba/private/krb5.conf<span class="w"> </span>/etc/krb5.conf
+sudo<span class="w"> </span>systemctl<span class="w"> </span>unmask<span class="w"> </span>samba-ad-dc
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>samba-ad-dc
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>samba-ad-dc
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>samba-ad-dc
+</code></pre></div>
+<p>Unidades organizativas, grupos y usuarios de prueba:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>samba-tool<span class="w"> </span>ou<span class="w"> </span>create<span class="w"> </span><span class="s2">"OU=IT-Admins"</span>
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>ou<span class="w"> </span>create<span class="w"> </span><span class="s2">"OU=VPN-Users"</span>
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>ou<span class="w"> </span>create<span class="w"> </span><span class="s2">"OU=WiFi-Users"</span>
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>group<span class="w"> </span>add<span class="w"> </span>vpn-users<span class="w"> </span>--groupou<span class="o">=</span><span class="s2">"OU=VPN-Users"</span>
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>group<span class="w"> </span>add<span class="w"> </span>wifi-users<span class="w"> </span>--groupou<span class="o">=</span><span class="s2">"OU=WiFi-Users"</span>
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>group<span class="w"> </span>add<span class="w"> </span>it-admins<span class="w"> </span>--groupou<span class="o">=</span><span class="s2">"OU=IT-Admins"</span>
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>user<span class="w"> </span>create<span class="w"> </span>testvpn<span class="w"> </span>--userou<span class="o">=</span><span class="s2">"OU=VPN-Users"</span>
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>user<span class="w"> </span>create<span class="w"> </span>testwifi<span class="w"> </span>--userou<span class="o">=</span><span class="s2">"OU=WiFi-Users"</span>
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>user<span class="w"> </span>create<span class="w"> </span>testadmin
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>group<span class="w"> </span>addmembers<span class="w"> </span>vpn-users<span class="w"> </span>testvpn
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>group<span class="w"> </span>addmembers<span class="w"> </span>wifi-users<span class="w"> </span>testwifi
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>group<span class="w"> </span>addmembers<span class="w"> </span>it-admins<span class="w"> </span>testadmin
+sudo<span class="w"> </span>samba-tool<span class="w"> </span>group<span class="w"> </span>listmembers<span class="w"> </span>vpn-users
+</code></pre></div>
+<p><strong>Comprobación:</strong> <code>listmembers</code> muestra a cada usuario en su grupo.</p>
+<h2 id="5-freeradius-con-ldap-freeradius01">5. FreeRADIUS con LDAP (<code>freeradius01</code>)</h2>
+<p><strong>En freeradius01</strong> (10.10.10.20):</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>freeradius<span class="w"> </span>freeradius-utils<span class="w"> </span>freeradius-ldap
+<span class="nb">cd</span><span class="w"> </span>/etc/freeradius/3.0/mods-enabled
+sudo<span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>../mods-available/ldap<span class="w"> </span>ldap
+sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>freeradius
+sudo<span class="w"> </span>freeradius<span class="w"> </span>-X<span class="w">          </span><span class="c1"># modo depuración; salir con Ctrl+C</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>freeradius
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>freeradius
+</code></pre></div>
+<p>Ajustes que hicieron falta para que funcionara contra Samba AD (detalle en el <a href="../user_manual/#problemas-resueltos">manual</a>):</p>
+<ul>
+<li><code>TLS_REQCERT never</code> en <code>/etc/ldap/ldap.conf</code> y <code>require_cert = 'allow'</code> en el módulo <code>ldap</code>.</li>
+<li>Filtro de usuario por <code>sAMAccountName</code> (no <code>uid</code>).</li>
+<li><code>Auth-Type := LDAP</code> con la <code>L</code>, <code>D</code>, <code>A</code>, <code>P</code> en mayúsculas.</li>
+<li>Filtro de grupos con <code>objectClass=group</code> (no <code>posixGroup</code>).</li>
+<li>Cuenta de servicio <code>svc-radius</code> en el AD para las consultas LDAP.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Depuración y servicio</p>
+<p><code>freeradius -X</code> es solo para depurar. Al terminar hay que volver a arrancar el servicio con <code>systemctl start freeradius</code>, o la autenticación deja de funcionar.</p>
+</div>
+<p><strong>Comprobación:</strong> <code>radtest</code> con un usuario de prueba devuelve <code>Access-Accept</code>.</p>
+<h2 id="6-vpn-openvpn-en-opnsense">6. VPN OpenVPN en OPNsense</h2>
+<p>Todo se hace en la interfaz web de OPNsense (<code>https://10.10.10.1</code>):</p>
+<ol>
+<li>Crear una autoridad de certificación interna: <strong>RedSegura-CA</strong>.</li>
+<li>Emitir un certificado de servidor para OPNsense.</li>
+<li>Añadir <code>freeradius01</code> (10.10.10.20, puerto 1812) como servidor de autenticación.</li>
+<li>Crear el servidor OpenVPN: <strong>UDP 1194</strong>, túnel <code>10.10.40.0/24</code>, autenticación contra el servidor RADIUS.</li>
+<li>Dar de alta OPNsense como cliente en <code>clients.conf</code> de FreeRADIUS con su secreto <code>&lt;SECRETO_RADIUS&gt;</code>.</li>
+<li>Crear la regla que permita <code>10.10.40.0/24</code> hacia <code>10.10.10.0/24</code>.</li>
+<li>Exportar el perfil <code>.ovpn</code> del cliente.</li>
+</ol>
+<p><strong>Comprobación:</strong> <code>testvpn</code> conecta desde un equipo externo y llega por SSH a <code>dc01</code>; <code>testwifi</code> es rechazado.</p>
+<div class="admonition tip">
+<p class="admonition-title">Copiar certificados sin errores</p>
+<p>Si hay que pasar un certificado entre máquinas, mejor <code>termbin</code> que copiar a mano, y comparar el hash en ambos lados: <code>sha256sum ca.pem</code>.</p>
+</div>
+<h2 id="7-dmz-servidor-web-y-proxy-inverso">7. DMZ: servidor web y proxy inverso</h2>
+<ol>
+<li>Crear <code>web01</code> (VM 104, 2 vCPU, 2 GB, 25 GB) y <code>proxy01</code> (VM 105, 1 vCPU, 1 GB, 15 GB) en el bridge <code>vmbr2</code>.</li>
+<li>En OPNsense, crear primero las <strong>8 reglas de aislamiento</strong> de la DMZ: bloquear con registro hacia LAN, WLAN, Gestión y VPN, y permitir hacia Internet solo TCP 80, TCP 443 y DNS (UDP y TCP 53).</li>
+<li>Como DNS de las VM de la DMZ se usa <code>1.1.1.1</code>, porque <code>dc01</code> está en la LAN y la DMZ no puede alcanzarla.</li>
+</ol>
+<p><strong>En web01 y proxy01:</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nginx
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+</code></pre></div>
+<p>Certificado autofirmado para <code>proxy01</code> (RSA 2048, 825 días):</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/nginx/ssl
+sudo<span class="w"> </span>openssl<span class="w"> </span>req<span class="w"> </span>-x509<span class="w"> </span>-nodes<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-days<span class="w"> </span><span class="m">825</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-keyout<span class="w"> </span>/etc/nginx/ssl/proxy01.key<span class="w"> </span>-out<span class="w"> </span>/etc/nginx/ssl/proxy01.crt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-subj<span class="w"> </span><span class="s2">"/CN=proxy01.redsegura.local"</span>
+</code></pre></div>
+<p>En Nginx de <code>proxy01</code> hay dos bloques <code>server</code>: uno en el puerto 80 que redirige con <code>301</code> a HTTPS, y otro en el 443 con <code>proxy_pass</code> hacia <code>http://10.10.20.20</code>.</p>
+<p>Publicación: en OPNsense, <code>Cortafuegos → NAT → Destination NAT</code>, WAN, puertos 80 y 443 → <code>10.10.20.10</code>.</p>
+<p><strong>Comprobación:</strong> desde <code>Cliente-LAN</code> el navegador muestra la página de <code>web01</code> a través de <code>proxy01</code>, y <code>ping</code> desde <code>web01</code> hacia la LAN falla (100 % de pérdida).</p>
+<h2 id="8-wlan-con-8021x">8. WLAN con 802.1X</h2>
+<p>Como no hay hardware wifi compatible con WPA2-Enterprise, el punto de acceso es una VM con <strong>hostapd en modo cableado</strong>.</p>
+<h3 id="81-autenticador-hostapd01">8.1 Autenticador <code>hostapd01</code></h3>
+<p>VM 106 (Debian 12, 10.10.30.20) en <code>vmbr3</code>. En <code>/etc/hostapd/hostapd.conf</code>:</p>
+<div class="highlight"><pre><span></span><code>interface=ens18
+driver=wired
+ieee8021x=1
+auth_server_addr=10.10.10.20
+auth_server_port=1812
+auth_server_shared_secret=&lt;SECRETO_RADIUS&gt;
+</code></pre></div>
+<p>Se da de alta <code>hostapd01</code> como cliente <code>wifi-nas</code> en <code>clients.conf</code> de FreeRADIUS.</p>
+<h3 id="82-que-el-bridge-deje-pasar-eapol">8.2 Que el bridge deje pasar EAPOL</h3>
+<p>Linux descarta por defecto las tramas EAPOL en un bridge. Hay que permitirlas.</p>
+<p><strong>En pve1</strong> (no persiste tras reiniciar, hay que añadirlo a un script de arranque):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="m">8</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/class/net/vmbr3/bridge/group_fwd_mask
+</code></pre></div>
+<h3 id="83-peap-mschapv2-y-dominio">8.3 PEAP-MSCHAPv2 y dominio</h3>
+<p><strong>En freeradius01</strong>, certificado propio para el túnel PEAP:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/etc/freeradius/3.0/certs
+chmod<span class="w"> </span>+x<span class="w"> </span>bootstrap<span class="w">          </span><span class="c1"># si da "Permiso denegado"</span>
+make<span class="w"> </span>clean<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./bootstrap
+</code></pre></div>
+<p>En <code>eap.conf</code>: método por defecto <code>peap</code>, <code>tls-config tls-common</code> apuntando a los certificados nuevos y <code>mschapv2</code> en la fase 2.</p>
+<p>Para que MSCHAPv2 valide contra el AD, <code>freeradius01</code> se une al dominio:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>winbind<span class="w"> </span>samba<span class="w"> </span>krb5-user
+sudo<span class="w"> </span>net<span class="w"> </span>ads<span class="w"> </span>join<span class="w"> </span>-U<span class="w"> </span>Administrator
+sudo<span class="w"> </span>net<span class="w"> </span>ads<span class="w"> </span>testjoin<span class="w">       </span><span class="c1"># debe responder "Join is OK"</span>
+sudo<span class="w"> </span>wbinfo<span class="w"> </span>-u<span class="w">              </span><span class="c1"># lista los usuarios del AD</span>
+</code></pre></div>
+<p>En el módulo <code>mschap</code> se indica <code>ntlm_auth</code> con la ruta correcta y el dominio. En <code>dc01</code>, en <code>smb.conf</code>, hay que permitir el reto-respuesta:</p>
+<div class="highlight"><pre><span></span><code>ntlm auth = mschapv2-and-ntlmv2-only
+</code></pre></div>
+<p>En el módulo <code>ldap</code> se pone <code>chase_referrals = no</code>, o aparecen tiempos de espera.</p>
+<h3 id="84-cliente-de-prueba">8.4 Cliente de prueba</h3>
+<p><strong>En Cliente-LAN</strong>, interfaz <code>ens19</code> en <code>vmbr3</code>, con <code>wpa_supplicant</code>:</p>
+<div class="highlight"><pre><span></span><code>network={
+    key_mgmt=IEEE8021X
+    eap=PEAP
+    identity="testwifi"
+    phase1="peaplabel=0"
+    phase2="autheap=MSCHAPV2"
+    ca_cert="/etc/wpa_supplicant/ca.pem"
+}
+</code></pre></div>
+<p><strong>Comprobación:</strong> el registro de <code>wpa_supplicant</code> termina en <code>EAPOL authentication completed - result=SUCCESS</code>.</p>
+<h3 id="85-filtro-real-por-mac-ebtables">8.5 Filtro real por MAC (ebtables)</h3>
+<p>En <code>pve1</code>, sobre el bridge <code>vmbr3</code>: política de denegación por defecto, una excepción para <code>hostapd01</code>, y una cadena <code>WLAN_CLIENTS</code> que contiene solo las reglas <code>ACCEPT</code> de las MAC autorizadas y, al final, el <code>DROP</code>.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ebtables<span class="w"> </span>-I<span class="w"> </span>WLAN_CLIENTS<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span>&lt;MAC_CLIENTE&gt;<span class="w"> </span>-j<span class="w"> </span>ACCEPT<span class="w">   </span><span class="c1"># origen</span>
+sudo<span class="w"> </span>ebtables<span class="w"> </span>-I<span class="w"> </span>WLAN_CLIENTS<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span>&lt;MAC_CLIENTE&gt;<span class="w"> </span>-j<span class="w"> </span>ACCEPT<span class="w">   </span><span class="c1"># destino</span>
+sudo<span class="w"> </span>ebtables<span class="w"> </span>-L<span class="w"> </span>--Lc<span class="w">                                        </span><span class="c1"># verificar</span>
+</code></pre></div>
+<p>Se usa <code>-I … 1</code> y no <code>-A</code>, para que cada <code>ACCEPT</code> quede <strong>antes</strong> del <code>DROP</code>. Las reglas se reconstruyen en cada arranque con un servicio systemd propio, porque en Debian no existe <code>ebtables-persistent</code>. Un script <code>wlan-enforce.sh</code> en <code>pve1</code> añade o quita MAC, y <code>hostapd01</code> lo invoca por SSH con una clave restringida (<code>command="…"</code>, sin shell, sin reenvíos).</p>
+<p><strong>Comprobación:</strong> <code>testwifi</code> consigue red con 0 % de pérdida; <code>testvpn</code>, aunque se autentique, queda bloqueado en capa 2.</p>
+<h2 id="9-fases-planificadas">9. Fases planificadas</h2>
+<p>Pendientes de despliegue: Zabbix y agentes, Wazuh (SIEM/HIDS) y Proxmox Backup Server con pruebas de restauración. En la WLAN falta enganchar <code>hostapd_cli -i ens18 -a &lt;script&gt;</code> para que el alta y baja de MAC sea automática en cada evento <code>AP-STA-CONNECTED</code> y <code>AP-STA-DISCONNECTED</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
